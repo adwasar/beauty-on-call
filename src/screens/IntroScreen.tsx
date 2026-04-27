@@ -15,10 +15,6 @@ const bullets = [
 export function IntroScreen({ navigation }: Props) {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.statusBarMock}>
-        <Text style={styles.time}>04:20</Text>
-      </View>
-
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
@@ -53,17 +49,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#000000',
-  },
-  statusBarMock: {
-    height: 44,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-  },
-  time: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '600',
-    letterSpacing: -0.3,
   },
   content: {
     flex: 1,

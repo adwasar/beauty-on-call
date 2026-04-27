@@ -12,10 +12,6 @@ export function RegisterScreen({ navigation, route }: Props) {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.statusBarMock}>
-        <Text style={styles.time}>04:20</Text>
-      </View>
-
       <View style={styles.registerHeader}>
         <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
           <Text style={styles.backButtonText}>{'<'}</Text>
@@ -78,17 +74,6 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: '#000000',
-  },
-  statusBarMock: {
-    height: 44,
-    justifyContent: 'center',
-    paddingHorizontal: 16,
-  },
-  time: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '600',
-    letterSpacing: -0.3,
   },
   registerHeader: {
     height: 44,
