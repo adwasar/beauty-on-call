@@ -2,14 +2,49 @@ import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { register as registerUser, UserRole } from '../src/api/auth';
 
 export default function RegisterRoute() {
   const router = useRouter();
   const { role } = useLocalSearchParams<{ role?: string }>();
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorText, setErrorText] = useState('');
+  const [successText, setSuccessText] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const selectedRole = role === 'master' ? 'майстер' : 'клієнт';
+  const selectedRoleValue: UserRole = role === 'master' ? 'master' : 'client';
+  const selectedRoleLabel = selectedRoleValue === 'master' ? 'майстер' : 'клієнт';
+
+  async function onRegisterPress(): Promise<void> {
+    setErrorText('');
+    setSuccessText('');
+
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedEmail || !password) {
+      setErrorText('Введіть e-mail та пароль.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const result = await registerUser({
+        email: normalizedEmail,
+        password,
+        role: selectedRoleValue,
+      });
+
+      setSuccessText(`Готово! Ви зареєстровані як ${result.user.email}.`);
+      setPassword('');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Не вдалося зареєструватися.';
+      setErrorText(message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -22,36 +57,41 @@ export default function RegisterRoute() {
       </View>
 
       <View style={styles.registerContent}>
-        <Text style={styles.registerDescription}>Будь ласка, введіть своє ім'я та номер телефону, щоб продовжити</Text>
+        <Text style={styles.registerDescription}>Введіть e-mail та пароль, щоб створити акаунт</Text>
 
         <View style={styles.inputContainer}>
           <TextInput
-            value={name}
-            onChangeText={setName}
-            placeholder="Ваше ім'я"
+            value={email}
+            onChangeText={setEmail}
+            placeholder="your@email.com"
             placeholderTextColor="rgba(255, 255, 255, 0.8)"
             style={styles.inputText}
+            autoCapitalize="none"
+            keyboardType="email-address"
           />
-          <Text style={styles.inputIcon}>U</Text>
+          <Text style={styles.inputIcon}>@</Text>
         </View>
 
         <View style={styles.inputContainer}>
           <TextInput
-            value={phone}
-            onChangeText={setPhone}
-            placeholder="+38 (0XX) XXX XX XX"
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Пароль (мін. 6 символів)"
             placeholderTextColor="rgba(255, 255, 255, 0.8)"
             style={styles.inputText}
-            keyboardType="phone-pad"
+            secureTextEntry
           />
-          <Text style={styles.inputIcon}>P</Text>
+          <Text style={styles.inputIcon}>*</Text>
         </View>
 
-        <Pressable style={styles.mainButton}>
-          <Text style={styles.mainButtonText}>Отримати код підтвердження</Text>
+        {errorText ? <Text style={styles.errorText}>{errorText}</Text> : null}
+        {successText ? <Text style={styles.successText}>{successText}</Text> : null}
+
+        <Pressable style={[styles.mainButton, isSubmitting && styles.mainButtonDisabled]} onPress={onRegisterPress}>
+          <Text style={styles.mainButtonText}>{isSubmitting ? 'Зачекайте...' : 'Зареєструватися'}</Text>
         </Pressable>
 
-        <Text style={styles.orText}>Або через e-mail</Text>
+        <Text style={styles.orText}>Або через соціальні сервіси</Text>
 
         <Pressable style={styles.authButtonOutlined}>
           <Text style={styles.authButtonText}>Продовжити за допомогою Apple</Text>
@@ -61,7 +101,7 @@ export default function RegisterRoute() {
           <Text style={styles.authButtonText}>Продовжити за допомогою Google</Text>
         </Pressable>
 
-        <Text style={styles.roleHint}>Обрана роль: {selectedRole}</Text>
+        <Text style={styles.roleHint}>Обрана роль: {selectedRoleLabel}</Text>
       </View>
 
       <StatusBar style="light" />
@@ -150,11 +190,26 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  mainButtonDisabled: {
+    opacity: 0.7,
+  },
   mainButtonText: {
     color: '#000000',
     fontSize: 14,
     lineHeight: 16,
     fontWeight: '500',
+  },
+  errorText: {
+    color: '#FF6B6B',
+    fontSize: 12,
+    lineHeight: 16,
+    marginBottom: 12,
+  },
+  successText: {
+    color: '#8BFFAF',
+    fontSize: 12,
+    lineHeight: 16,
+    marginBottom: 12,
   },
   orText: {
     color: 'rgba(255, 255, 255, 0.8)',
