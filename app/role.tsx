@@ -1,20 +1,17 @@
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Role'>;
-
-export function RoleScreen({ navigation }: Props) {
+export default function RoleRoute() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
         <View style={styles.photosCard}>
-          <Image source={require('../../assets/onboarding/role_photo_1-221f96.png')} style={styles.photo} />
-          <Image source={require('../../assets/onboarding/role_photo_2-dbb330.png')} style={styles.photo} />
-          <Image source={require('../../assets/onboarding/role_photo_3-230050.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/role_photo_1-221f96.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/role_photo_2-dbb330.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/role_photo_3-230050.png')} style={styles.photo} />
         </View>
 
         <View style={styles.roleTitleBlock}>
@@ -22,11 +19,11 @@ export function RoleScreen({ navigation }: Props) {
           <Text style={styles.roleSubheading}>Ви завжди зможете змінити роль в профілі</Text>
         </View>
 
-        <Pressable style={styles.roleButtonOutlined} onPress={() => navigation.navigate('Register', { role: 'master' })}>
+        <Pressable style={styles.roleButtonOutlined} onPress={() => router.push('/register?role=master')}>
           <Text style={styles.roleButtonOutlinedText}>Я - майстер</Text>
         </Pressable>
 
-        <Pressable style={styles.roleButtonFilled} onPress={() => navigation.navigate('Register', { role: 'client' })}>
+        <Pressable style={styles.roleButtonFilled} onPress={() => router.push('/register?role=client')}>
           <Text style={styles.roleButtonFilledText}>Я - клієнт</Text>
         </Pressable>
 

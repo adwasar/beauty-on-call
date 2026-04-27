@@ -1,21 +1,16 @@
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { router } from 'expo-router';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Splash'>;
-
-export function SplashScreen({ navigation }: Props) {
+export default function SplashRoute() {
   useEffect(() => {
     const timeoutId = setTimeout(() => {
-      navigation.replace('Intro');
+      router.replace('/intro');
     }, 1400);
 
-    return () => {
-      clearTimeout(timeoutId);
-    };
-  }, [navigation]);
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   return (
     <SafeAreaView style={styles.safeArea}>

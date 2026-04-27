@@ -1,9 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
-
-type Props = NativeStackScreenProps<RootStackParamList, 'Intro'>;
 
 const bullets = [
   'Beauty-послуги там, де зручно вам. Легко, швидко, професійно.',
@@ -12,16 +9,16 @@ const bullets = [
   'Знайдіть ідеального майстра, що виконає ваше замовлення, або пропонуйте свої послуги та знаходьте нових клієнтів.',
 ];
 
-export function IntroScreen({ navigation }: Props) {
+export default function IntroRoute() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
         <View style={styles.photosCard}>
-          <Image source={require('../../assets/onboarding/onboarding_photo_1-c.png')} style={styles.photo} />
-          <Image source={require('../../assets/onboarding/onboarding_photo_2.png')} style={styles.photo} />
-          <Image source={require('../../assets/onboarding/onboarding_photo_3.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/onboarding_photo_1-c.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/onboarding_photo_2.png')} style={styles.photo} />
+          <Image source={require('../assets/onboarding/onboarding_photo_3.png')} style={styles.photo} />
         </View>
 
         <View style={styles.textCard}>
@@ -36,7 +33,7 @@ export function IntroScreen({ navigation }: Props) {
           ))}
         </View>
 
-        <Pressable style={styles.button} onPress={() => navigation.navigate('Role')}>
+        <Pressable style={styles.button} onPress={() => router.push('/role')}>
           <Text style={styles.buttonText}>Продовжити</Text>
         </Pressable>
       </View>

@@ -1,19 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Register'>;
-
-export function RegisterScreen({ navigation, route }: Props) {
+export default function RegisterRoute() {
+  const router = useRouter();
+  const { role } = useLocalSearchParams<{ role?: string }>();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+
+  const selectedRole = role === 'master' ? 'майстер' : 'клієнт';
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.registerHeader}>
-        <Pressable style={styles.backButton} onPress={() => navigation.goBack()}>
+        <Pressable style={styles.backButton} onPress={() => router.back()}>
           <Text style={styles.backButtonText}>{'<'}</Text>
         </Pressable>
         <Text style={styles.registerTitle}>Реєстрація</Text>
@@ -21,9 +22,7 @@ export function RegisterScreen({ navigation, route }: Props) {
       </View>
 
       <View style={styles.registerContent}>
-        <Text style={styles.registerDescription}>
-          Будь ласка, введіть своє ім'я та номер телефону, щоб продовжити
-        </Text>
+        <Text style={styles.registerDescription}>Будь ласка, введіть своє ім'я та номер телефону, щоб продовжити</Text>
 
         <View style={styles.inputContainer}>
           <TextInput
@@ -62,7 +61,7 @@ export function RegisterScreen({ navigation, route }: Props) {
           <Text style={styles.authButtonText}>Продовжити за допомогою Google</Text>
         </Pressable>
 
-        <Text style={styles.roleHint}>Обрана роль: {route.params.role === 'client' ? 'клієнт' : 'майстер'}</Text>
+        <Text style={styles.roleHint}>Обрана роль: {selectedRole}</Text>
       </View>
 
       <StatusBar style="light" />
