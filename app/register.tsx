@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View, Image } from 'react-native';
 
 import { register as registerUser, UserRole } from '../src/api/auth';
 import Button from '../src/components/Button';
@@ -52,9 +52,9 @@ export default function RegisterRoute() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.registerHeader}>
         <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <Text style={styles.backButtonText}>{'<'}</Text>
+          <Image source={require('../assets/back-icon.png')} style={{ width: 15, height: 10 }} />
         </Pressable>
-        <Text style={styles.registerTitle}>Реєстрація</Text>
+        <Text style={styles.registerTitle}>Реєстрація</Text> 
         <View style={styles.backButtonPlaceholder} />
       </View>
 
@@ -71,7 +71,7 @@ export default function RegisterRoute() {
             autoCapitalize="none"
             keyboardType="email-address"
           />
-          <Text style={styles.inputIcon}>@</Text>
+          <Image style={{ width: 12, height: 16 }} resizeMode="contain" source={require('../assets/user-icon.png')} />
         </View>
 
         <View style={styles.inputContainer}>
@@ -83,28 +83,19 @@ export default function RegisterRoute() {
             style={styles.inputText}
             secureTextEntry
           />
-          <Text style={styles.inputIcon}>*</Text>
+          <Image style={{ width: 14, height: 16 }} resizeMode="contain" source={require('../assets/key-icon.png')} />
         </View>
 
         {errorText ? <Text style={styles.errorText}>{errorText}</Text> : null}
         {successText ? <Text style={styles.successText}>{successText}</Text> : null}
 
-        <Pressable style={[styles.mainButton, isSubmitting && styles.mainButtonDisabled]} onPress={onRegisterPress}>
-          <Text style={styles.mainButtonText}>{isSubmitting ? 'Зачекайте...' : 'Зареєструватися'}</Text>
-        </Pressable>
+        <Button title="Зареєструватися" variant="filled" buttonStyle={styles.buttonSpacer} onPress={onRegisterPress} />
 
         <Text style={styles.orText}>Або через соціальні сервіси</Text>
 
-        <Button
-          title="Продовжити за допомогою Apple"
-          variant="transparent"
-        />
+        <Button title="Продовжити за допомогою Apple" variant="transparent" />
 
-        <Button
-          title="Продовжити за допомогою Google"
-          variant="transparent"
-          buttonStyle={styles.buttonSpacer}
-        />
+        <Button title="Продовжити за допомогою Google" variant="transparent" buttonStyle={styles.buttonSpacer} />
 
         <Text style={styles.roleHint}>Обрана роль: {selectedRoleLabel}</Text>
       </View>
@@ -231,6 +222,6 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   buttonSpacer: {
-    marginTop: 16
-  }
+    marginTop: 16,
+  },
 });
