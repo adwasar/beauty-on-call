@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
   },
   title: {
     textTransform: 'uppercase',
+    fontFamily: 'ComicNeue-Bold',
     color: '#FF9AD7',
     fontSize: 24,
     lineHeight: 24,

@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
   },
   title: {
     width: '100%',
+    fontFamily: 'ComicNeue-Bold',
     textAlign: 'center',
     textTransform: 'uppercase',
     color: '#FF9AD7',
