@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
-import IntroCards from '../components/IntroCards';
+import Button from '../src/components/Button';
+import IntroCards from '../src/components/IntroCards';
 
 export default function RoleRoute() {
   return (
@@ -10,22 +11,22 @@ export default function RoleRoute() {
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
-        < IntroCards />
+        <IntroCards />
 
         <View style={styles.roleTitleBlock}>
           <Text style={styles.roleHeading}>Оберіть свою роль</Text>
           <Text style={styles.roleSubheading}>Ви завжди зможете змінити роль в профілі</Text>
         </View>
 
-        <Pressable style={styles.roleButtonOutlined} onPress={() => router.push('/register?role=master')}>
-          <Text style={styles.roleButtonOutlinedText}>Я - майстер</Text>
-        </Pressable>
+        <Button
+          title="Я - майстер"
+          variant="transparent"
+          buttonStyle={styles.buttonSpacer}
+          onPress={() => router.push('/register?role=master')}
+        />
+        <Button title="Я - клієнт" variant="filled" onPress={() => router.push('/register?role=client')} />
 
-        <Pressable style={styles.roleButtonFilled} onPress={() => router.push('/register?role=client')}>
-          <Text style={styles.roleButtonFilledText}>Я - клієнт</Text>
-        </Pressable>
-
-        <View style={styles.checkboxRow}>
+        <View style={[styles.checkboxRow, { marginTop: 'auto' }]}>
           <View style={styles.checkbox}>
             <Text style={styles.checkboxMark}>x</Text>
           </View>
@@ -40,8 +41,8 @@ export default function RoleRoute() {
             <Text style={styles.checkboxMark}>x</Text>
           </View>
           <Text style={styles.agreementText}>
-            Я погоджуюсь з <Text style={styles.agreementAccent}>умовами використання</Text> та даю згоду на
-            отримання рекламних повідомлень та інформаційних розсилок.
+            Я погоджуюсь з <Text style={styles.agreementAccent}>умовами використання</Text> та даю згоду на отримання
+            рекламних повідомлень та інформаційних розсилок.
           </Text>
         </View>
       </View>
@@ -89,37 +90,8 @@ const styles = StyleSheet.create({
     lineHeight: 15,
     fontWeight: '400',
   },
-  roleButtonOutlined: {
-    width: '100%',
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 0.5,
-    borderColor: '#FFFFFF',
-    backgroundColor: 'transparent',
-    alignItems: 'center',
-    justifyContent: 'center',
+  buttonSpacer: {
     marginBottom: 16,
-  },
-  roleButtonOutlinedText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    lineHeight: 16,
-    fontWeight: '500',
-  },
-  roleButtonFilled: {
-    width: '100%',
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: '#FF9AD7',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 172,
-  },
-  roleButtonFilledText: {
-    color: '#000000',
-    fontSize: 14,
-    lineHeight: 16,
-    fontWeight: '500',
   },
   checkboxRow: {
     width: '100%',

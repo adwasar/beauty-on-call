@@ -2,7 +2,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, SafeAreaView, StyleSheet, Text, TextInput, View } from 'react-native';
+
 import { register as registerUser, UserRole } from '../src/api/auth';
+import Button from '../src/components/Button';
 
 export default function RegisterRoute() {
   const router = useRouter();
@@ -93,13 +95,16 @@ export default function RegisterRoute() {
 
         <Text style={styles.orText}>Або через соціальні сервіси</Text>
 
-        <Pressable style={styles.authButtonOutlined}>
-          <Text style={styles.authButtonText}>Продовжити за допомогою Apple</Text>
-        </Pressable>
+        <Button
+          title="Продовжити за допомогою Apple"
+          variant="transparent"
+        />
 
-        <Pressable style={styles.authButtonOutlined}>
-          <Text style={styles.authButtonText}>Продовжити за допомогою Google</Text>
-        </Pressable>
+        <Button
+          title="Продовжити за допомогою Google"
+          variant="transparent"
+          buttonStyle={styles.buttonSpacer}
+        />
 
         <Text style={styles.roleHint}>Обрана роль: {selectedRoleLabel}</Text>
       </View>
@@ -219,26 +224,13 @@ const styles = StyleSheet.create({
     marginTop: 16,
     marginBottom: 25,
   },
-  authButtonOutlined: {
-    width: '100%',
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 0.5,
-    borderColor: '#FFFFFF',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-  },
-  authButtonText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    lineHeight: 16,
-    fontWeight: '400',
-  },
   roleHint: {
     marginTop: 8,
     color: '#FF9AD7',
     fontSize: 12,
     lineHeight: 14,
   },
+  buttonSpacer: {
+    marginTop: 16
+  }
 });

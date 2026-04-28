@@ -4,9 +4,9 @@ import React from 'react';
 export default function IntroCards() {
   return (
     <View style={styles.introCards}>
-      <Image source={require('../assets/onboarding/role_photo_1-221f96.png')} style={styles.photo} />
-      <Image source={require('../assets/onboarding/role_photo_2-dbb330.png')} style={styles.photo} />
-      <Image source={require('../assets/onboarding/role_photo_3-230050.png')} style={styles.photo} />
+      <Image source={require('../../assets/onboarding/role_photo_1-221f96.png')} style={styles.photo} />
+      <Image source={require('../../assets/onboarding/role_photo_2-dbb330.png')} style={styles.photo} />
+      <Image source={require('../../assets/onboarding/role_photo_3-230050.png')} style={styles.photo} />
     </View>
   );
 };

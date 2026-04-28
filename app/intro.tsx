@@ -1,8 +1,9 @@
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Image, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
-import IntroCards from '../components/IntroCards';
+import Button from '../src/components/Button';
+import IntroCards from '../src/components/IntroCards';
 
 const bullets = [
   'Beauty-послуги там, де зручно вам. Легко, швидко, професійно.',
@@ -31,9 +32,7 @@ export default function IntroRoute() {
           ))}
         </View>
 
-        <Pressable style={styles.button} onPress={() => router.push('/role')}>
-          <Text style={styles.buttonText}>Продовжити</Text>
-        </Pressable>
+        <Button title="Продовжити" variant="filled" onPress={() => router.push('/role')} />
       </View>
       <StatusBar style="light" />
     </SafeAreaView>
@@ -98,19 +97,5 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 14,
     lineHeight: 18,
-  },
-  button: {
-    width: '100%',
-    height: 48,
-    borderRadius: 12,
-    backgroundColor: '#FF9AD7',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  buttonText: {
-    color: '#000000',
-    fontSize: 14,
-    lineHeight: 16,
-    fontWeight: '600',
   },
 });
