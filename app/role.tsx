@@ -3,7 +3,13 @@ import { router } from 'expo-router';
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
 import Button from '../src/components/Button';
-import IntroCards from '../src/components/IntroCards';
+import CardsBlock from '../src/components/CardsBlock';
+
+const introImages = [
+  require('../assets/cards-block/4.png'),
+  require('../assets/cards-block/5.png'),
+  require('../assets/cards-block/6.png'),
+];
 
 export default function RoleRoute() {
   return (
@@ -11,7 +17,7 @@ export default function RoleRoute() {
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
-        <IntroCards />
+        <CardsBlock images={introImages} />
 
         <View style={styles.roleTitleBlock}>
           <Text style={styles.roleHeading}>Оберіть свою роль</Text>

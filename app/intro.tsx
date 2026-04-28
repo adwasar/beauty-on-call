@@ -1,9 +1,15 @@
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { Image, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
 import Button from '../src/components/Button';
-import IntroCards from '../src/components/IntroCards';
+import CardsBlock from '../src/components/CardsBlock';
+
+const introImages = [
+  require('../assets/cards-block/1.png'),
+  require('../assets/cards-block/2.png'),
+  require('../assets/cards-block/3.png'),
+];
 
 const bullets = [
   'Beauty-послуги там, де зручно вам. Легко, швидко, професійно.',
@@ -18,7 +24,7 @@ export default function IntroRoute() {
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
-        <IntroCards />
+        <CardsBlock images={introImages} />
 
         <View style={styles.textCard}>
           <Text style={styles.subtitle}>Ваш мобільний помічник у світі краси!</Text>
@@ -37,7 +43,7 @@ export default function IntroRoute() {
       <StatusBar style="light" />
     </SafeAreaView>
   );
-} 
+}
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -90,7 +96,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FF9AD7',
   },
   bulletText: {
     flex: 1,
