@@ -1,6 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+
+import IntroCards from '../components/IntroCards';
 
 export default function RoleRoute() {
   return (
@@ -8,11 +10,7 @@ export default function RoleRoute() {
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
-        <View style={styles.photosCard}>
-          <Image source={require('../assets/onboarding/role_photo_1-221f96.png')} style={styles.photo} />
-          <Image source={require('../assets/onboarding/role_photo_2-dbb330.png')} style={styles.photo} />
-          <Image source={require('../assets/onboarding/role_photo_3-230050.png')} style={styles.photo} />
-        </View>
+        < IntroCards />
 
         <View style={styles.roleTitleBlock}>
           <Text style={styles.roleHeading}>Оберіть свою роль</Text>
@@ -71,24 +69,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '700',
     marginBottom: 16,
-  },
-  photosCard: {
-    width: '100%',
-    height: 172,
-    borderRadius: 16,
-    backgroundColor: '#FF9AD7',
-    flexDirection: 'row',
-    paddingHorizontal: 11,
-    alignItems: 'center',
-    gap: 4,
-    marginBottom: 16,
-  },
-  photo: {
-    width: 104,
-    height: 124,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
   },
   roleTitleBlock: {
     width: '100%',

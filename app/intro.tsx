@@ -2,6 +2,8 @@ import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
 import { Image, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
+import IntroCards from '../components/IntroCards';
+
 const bullets = [
   'Beauty-послуги там, де зручно вам. Легко, швидко, професійно.',
   'Обирайте зручний час та місце: у вас чи у майстра.',
@@ -15,11 +17,7 @@ export default function IntroRoute() {
       <View style={styles.content}>
         <Text style={styles.title}>beauty on call</Text>
 
-        <View style={styles.photosCard}>
-          <Image source={require('../assets/onboarding/onboarding_photo_1-c.png')} style={styles.photo} />
-          <Image source={require('../assets/onboarding/onboarding_photo_2.png')} style={styles.photo} />
-          <Image source={require('../assets/onboarding/onboarding_photo_3.png')} style={styles.photo} />
-        </View>
+        <IntroCards />
 
         <View style={styles.textCard}>
           <Text style={styles.subtitle}>Ваш мобільний помічник у світі краси!</Text>
@@ -40,7 +38,7 @@ export default function IntroRoute() {
       <StatusBar style="light" />
     </SafeAreaView>
   );
-}
+} 
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -60,24 +58,6 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '700',
     marginBottom: 16,
-  },
-  photosCard: {
-    width: '100%',
-    height: 172,
-    borderRadius: 16,
-    backgroundColor: '#FF9AD7',
-    flexDirection: 'row',
-    paddingHorizontal: 11,
-    alignItems: 'center',
-    gap: 4,
-    marginBottom: 16,
-  },
-  photo: {
-    width: 104,
-    height: 124,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
   },
   textCard: {
     width: '100%',
